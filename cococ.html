@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MacoShop - Tu Tienda de Confianza</title>
+    <meta name="description" content="Descubre los mejores productos en ropa, calzado, tecnología y accesorios en MacoShop. Calidad y estilo a precios increíbles.">
+
+    <!-- Bootstrap 5 CSS (Esencial para la maquetación) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap 5 JS (Necesario para el menú desplegable y el acordeón de FAQ) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <!-- Estilos Personalizados -->
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        section {
+            padding: 60px 0;
+            overflow: hidden; /* Evita desbordamientos por animaciones */
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: bold;
+        }
+
+        /* --- MENÚ DE NAVEGACIÓN --- */
+        .navbar {
+            padding: 0;
+            transition: all 0.3s;
+        }
+
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            margin: 1rem auto;
+            padding: 0.5rem 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 95%;
+            max-width: 1200px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-logo img {
+            height: 50px;
+        }
+
+        .navbar-caption {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #000;
+            text-decoration: none;
+            padding-left: 1rem;
+        }
+        
+        .nav-item .nav-link {
+            color: #000;
+            font-weight: 500;
+            padding: 0.8rem 1rem !important;
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+        
+        .navbar-toggler .hamburger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            margin: 5px 0;
+            background-color: #000;
+            transition: all 0.3s;
+        }
+        
+        /* --- HERO SECTION --- */
+        .hero-section {
+            height: 100vh;
+            background-image: url('https://r.mobirisesite.com/1839986/assets/images/photo-1649947051912-c3117b536-h_mfo7ecwg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efecto Parallax */
+            position: relative;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            opacity: 0.3;
+        }
+
+        /* --- SECCIÓN PRODUCTOS DESTACADOS --- */
+        .pricing02 {
+            background-color: #ffffff;
+        }
+        
+        .pricing02 .item-wrapper {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .pricing02 .item-wrapper:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .pricing02 .item-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing02 .item-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing02 .item-subtitle {
+            font-size: 1.3rem;
+            color: #007bff;
+            margin-bottom: 1rem;
+        }
+        
+        .pricing02 .item-footer {
+            margin-top: auto; /* Empuja el botón al final */
+        }
+
+        /* --- GALERÍA CON SCROLL --- */
+        .gallery-scroll {
+            background-color: #fff;
+        }
+        .gallery-wrapper {
+            position: relative;
+        }
+        .grid-container {
+            display: flex;
+            gap: 1rem;
+            animation: scroll 30s linear infinite;
+        }
+        .grid-container img {
+            height: 200px;
+            border-radius: 8px;
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- GALERÍA TEXTO ANIMADO --- */
+        .animated-text-section {
+            background-color: #f7f7f7;
+            padding: 40px 0;
+        }
+        .loop-container {
+            display: flex;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .loop-container .item {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #232323;
+            animation: loop-text 20s linear infinite;
+            padding: 0 1rem;
+        }
+        @keyframes loop-text {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* --- SECCIÓN TESTIMONIOS --- */
+        .testimonials {
+            background-color: #ffffff;
+        }
+        
+        .testimonials .item-wrapper {
+            padding: 2rem;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            text-align: center;
+            height: 100%;
+        }
+        
+        .testimonials .img-wrapper img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        /* --- SECCIÓN MARCAS --- */
+        .brands-section {
+            background-color: #edefeb;
+        }
+        .brands-section img {
+            filter: grayscale(1);
+            transition: filter 0.3s;
+            max-width: 100%;
+            padding: 1rem;
+        }
+        
+        .brands-section img:hover {
+            filter: grayscale(0);
+        }
+
+        /* --- SECCIÓN FAQ --- */
+        .faq-section {
+            background-color: #ffffff;
+        }
+        .accordion-item {
+            background-color: #f9f9f9;
+            border-radius: 1rem !important;
+            margin-bottom: 1rem;
+            border: none;
+        }
+        .accordion-button {
+            border-radius: 1rem !important;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: #e9ecef;
+            color: #000;
+        }
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+        .accordion-body {
+            padding: 1.5rem;
+        }
+        
+        /* --- FOOTER --- */
+        .footer3 {
+            background-color: #000;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .footer3 .header-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1rem 0;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        .footer3 .header-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+        .footer3 .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .footer3 .soc-item a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            background-color: #edefeb;
+            color: #000;
+            font-size: 24px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .footer3 .soc-item a:hover {
+            background-color: #fff;
+            color: #007bff;
+        }
+        .footer3 .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Para los iconos del footer (necesitas una librería como FontAwesome o similar, o usar SVGs) */
+        /* Aquí simulo los iconos con texto */
+        .icon-telegram::before { content: 'T'; }
+        .icon-instagram::before { content: 'I'; }
+        .icon-tiktok::before { content: 'T'; }
+
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <header class="fixed-top">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid navbar-container">
+                <a class="navbar-brand" href="#">
+                    <span class="navbar-logo">
+                        <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1685374803466-88736addb-h_mfo5i9a9.jpg" alt="Logo MacoShop">
+                    </span>
+                    <span class="navbar-caption">MacoShop</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="#">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Ropa</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Calzado</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Bolsos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Tecnología</a></li>
+                    </ul>
+                    <div class="navbar-buttons">
+                        <a class="btn btn-dark" href="#">Contacto</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECCIÓN HERO -->
+        <section class="hero-section">
+            <div class="hero-overlay"></div>
+        </section>
+
+        <!-- SECCIÓN PRODUCTOS DESTACADOS -->
+        <section id="productos" class="pricing02">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 content-head text-center mb-5">
+                        <h4><b>Productos Destacados</b></h4>
+                        <h5 class="text-muted mt-3">Descubre nuestras mejores ofertas en productos de alta calidad.</h5>
+                        <div class="mt-4">
+                            <a href="#" class="btn btn-primary btn-lg">Ver Todo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Producto 1 -->
+                    <div class="col-12 col-md-6 col-lg-4 mb-4">
+                        <div class="item-wrapper">
+                            <div class="item-img">
+                                <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1653773397010-d3b5d4597-h_mfo8y4vc.jpg" alt="Zapatillas Nike Air Force One">
+                            </div>
+                            <div class="item-content">
+                                <h5 class="item-title">Zapatillas Nike Air Force One</h5>
+                                <h6 class="item-subtitle">49,99€</h6>
+                                <p class="mbr-text">Disponible en varios colores y tallas</p>
+                                <div class="item-footer">
+                                    <a href="tg://resolve?domain=MacoShopp" class="btn btn-primary w-100">Comprar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Producto 2 -->
+                    <div class="col-12 col-md-6 col-lg-4 mb-4">
+                        <div class="item-wrapper">
+                            <div class="item-img">
+                                <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1641137806844-e3cd6bb3f-h_mfocjrfc.jpg" alt="Adidas Gazelle">
+                            </div>
+                            <div class="item-content">
+                                <h5 class="item-title">Adidas Gazelle</h5>
+                                <h6 class="item-subtitle">44,99€</h6>
+                                <p class="mbr-text">Disponible en varios colores y tallas</p>
+                                <div class="item-footer">
+                                    <a href="tg://resolve?domain=MacoShopp" class="btn btn-primary w-100">Comprar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Producto 3 -->
+                    <div class="col-12 col-md-6 col-lg-4 mb-4">
+                        <div class="item-wrapper">
+                            <div class="item-img">
+                                <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1660983414429-66757ac8d-h_mfoe0ybe.jpg" alt="Pantalón Gallery Dept.">
+                            </div>
+                            <div class="item-content">
+                                <h5 class="item-title">Pantalón Gallery Dept.</h5>
+                                <h6 class="item-subtitle">59,99€</h6>
+                                <p class="mbr-text">Disponibles más modelos</p>
+                                <div class="item-footer">
+                                    <a href="tg://resolve?domain=MacoShopp" class="btn btn-primary w-100">Comprar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Producto 4 -->
+                    <div class="col-12 col-md-6 col-lg-4 mb-4">
+                        <div class="item-wrapper">
+                            <div class="item-img">
+                                <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1531593773601-7a75ca4cd-h_mfoafqbe.jpg" alt="Airpods Max">
+                            </div>
+                            <div class="item-content">
+                                <h5 class="item-title">Airpods Max</h5>
+                                <h6 class="item-subtitle">49,99€</h6>
+                                <p class="mbr-text">Disponible en varios colores</p>
+                                <div class="item-footer">
+                                    <a href="tg://resolve?domain=MacoShopp" class="btn btn-primary w-100">Comprar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Producto 5 -->
+                    <div class="col-12 col-md-6 col-lg-4 mb-4">
+                        <div class="item-wrapper">
+                            <div class="item-img">
+                                <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1676808409254-a6849dc10-h_mfodasfe.jpg" alt="Bolso Goyard">
+                            </div>
+                            <div class="item-content">
+                                <h5 class="item-title">Bolso Goyard</h5>
+                                <h6 class="item-subtitle">39,99€</h6>
+                                <p class="mbr-text">Diferentes colores</p>
+                                <div class="item-footer">
+                                    <a href="tg://resolve?domain=MacoShopp" class="btn btn-primary w-100">Comprar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Producto 6 -->
+                    <div class="col-12 col-md-6 col-lg-4 mb-4">
+                        <div class="item-wrapper">
+                            <div class="item-img">
+                                <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1635451944728-9b1bd17c3-h_mfodud64.jpg" alt="Jersey Ami Paris">
+                            </div>
+                            <div class="item-content">
+                                <h5 class="item-title">Jersey Ami Paris</h5>
+                                <h6 class="item-subtitle">39,99€</h6>
+                                <p class="mbr-text">Disponible en diferentes modelos</p>
+                                <div class="item-footer">
+                                    <a href="tg://resolve?domain=MacoShopp" class="btn btn-primary w-100">Comprar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN GALERÍA CON SCROLL -->
+        <section class="gallery-scroll">
+            <div class="container-fluid gallery-wrapper">
+                 <div class="grid-container">
+                    <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1622464228203-ebce1c557-h_mfo5twft.jpg" alt="Galería 1">
+                    <img src="https://r.mobirisesite.com/1839986/assets/images/g8576a15b6dfe78b3e719d49ebb2f-h_mfo754im.jpg" alt="Galería 2">
+                    <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1635451944490-2aea875ee-h_mfo6pq8w.jpg" alt="Galería 3">
+                    <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1676808394670-1d628d572-h_mfo75mhd.jpg" alt="Galería 4">
+                    <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1526692202263-843e30c35-h_mfo75y4n.jpg" alt="Galería 5">
+                    <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1659805852945-05eb6541f-h_mfo76akx.jpg" alt="Galería 6">
+                    <!-- Duplicamos para efecto infinito -->
+                    <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1622464228203-ebce1c557-h_mfo5twft.jpg" alt="Galería 1">
+                    <img src="https://r.mobirisesite.com/1839986/assets/images/g8576a15b6dfe78b3e719d49ebb2f-h_mfo754im.jpg" alt="Galería 2">
+                    <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1635451944490-2aea875ee-h_mfo6pq8w.jpg" alt="Galería 3">
+                    <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1676808394670-1d628d572-h_mfo75mhd.jpg" alt="Galería 4">
+                    <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1526692202263-843e30c35-h_mfo75y4n.jpg" alt="Galería 5">
+                    <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1659805852945-05eb6541f-h_mfo76akx.jpg" alt="Galería 6">
+                 </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN TEXTO ANIMADO -->
+        <section class="animated-text-section">
+            <div class="container-fluid">
+                <div class="loop-container">
+                    <div class="item">Ropa y Calzado de Vanguardia * Tecnología y Accesorios de Élite * Las Mejores Ofertas * Envío Gratis * Soporte 24/7 *</div>
+                    <div class="item">Ropa y Calzado de Vanguardia * Tecnología y Accesorios de Élite * Las Mejores Ofertas * Envío Gratis * Soporte 24/7 *</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN TESTIMONIOS -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-12 text-center">
+                        <h2><b>Nuestros Clientes</b></h2>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-md-6 col-lg-4 mb-4">
+                        <div class="item-wrapper">
+                            <p>"Me pillé unas air force one y la calidad increíble para lo que valen."</p>
+                            <div class="img-wrapper mt-4 mb-3">
+                                <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1489980721706-f487dab89-h_mfo8tslf.jpg" alt="Cliente Carlos">
+                            </div>
+                            <h5><b>Carlos</b></h5>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 mb-4">
+                        <div class="item-wrapper">
+                            <p>"Compré un Zadig y la verdad que no pensé que me llegase tan bien."</p>
+                            <div class="img-wrapper mt-4 mb-3">
+                                <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1614270532523-e1978d1f3-h_mfo8u0bc.jpg" alt="Cliente Sofia">
+                            </div>
+                            <h5><b>Sofia</b></h5>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4 mb-4">
+                        <div class="item-wrapper">
+                            <p>"Me ofrecieron muchas facilidades para el pago y eso siempre es un plus. Los Airpods 10/10."</p>
+                            <div class="img-wrapper mt-4 mb-3">
+                                <img src="https://r.mobirisesite.com/1839986/assets/images/photo-1638868939857-11ac407b3-h_mfo8u7w9.jpg" alt="Cliente Alex">
+                            </div>
+                            <h5><b>Alex</b></h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN MARCAS -->
+        <section class="brands-section">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-12 text-center">
+                        <h2><b>Algunas de Nuestras Marcas</b></h2>
+                    </div>
+                </div>
+                <div class="row text-center align-items-center">
+                    <div class="col-6 col-md-4 col-lg-2 mb-4"><img src="https://r.mobirisesite.com/1839986/assets/images/photo-1646825461394-ebd180014-h_mfo8j2dy.jpg" alt="Marca 1"></div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4"><img src="https://r.mobirisesite.com/1839986/assets/images/photo-1554463529-e27854014799-h_mfo8jbi8.jpg" alt="Marca 2"></div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4"><img src="https://r.mobirisesite.com/1839986/assets/images/photo-1681415851723-dca11d0ec-h_mfo8jhvq.jpg" alt="Marca 3"></div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4"><img src="https://r.mobirisesite.com/1839986/assets/images/photo-1502828331539-51c709e80-h_mfo8jp06.jpg" alt="Marca 4"></div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4"><img src="https://r.mobirisesite.com/1839986/assets/images/photo-1651853082689-706323a31-h_mfo8jxda.jpg" alt="Marca 5"></div>
+                    <div class="col-6 col-md-4 col-lg-2 mb-4"><img src="https://r.mobirisesite.com/1839986/assets/images/photo-1606136968306-ab2868cc1-h_mfo8kcer.jpg" alt="Marca 6"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN PREGUNTAS FRECUENTES (FAQ) -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-lg-10">
+                        <div class="text-center mb-5">
+                            <h2><b>Preguntas Frecuentes</b></h2>
+                        </div>
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        ¿Cómo puedo rastrear mi pedido?
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Una vez enviado tu pedido, recibirás un mensaje de que ha sido procesado. De momento no contamos con un servicio de seguimiento, pero puedes contactarnos si deseas saber cuándo llegará.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        ¿Aceptan devoluciones?
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Sí, aceptamos devoluciones dentro de los 30 días posteriores a la recepción de tu compra. Consulta nuestra política de devoluciones para más detalles.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        ¿Qué métodos de pago hay?
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Aceptamos pagos con tarjeta de crédito/débito, PayPal y Revolut. También en efectivo si resides en Santiago de Compostela o alrededores.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer3">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <ul class="header-menu">
+                        <li><a href="#">Inicio</a></li>
+                    </ul>
+                </div>
+                <div class="col-12">
+                    <div class="social-row">
+                        <div class="soc-item"><a href="https://t.me/MacoShopp" target="_blank" class="icon-telegram"></a></div>
+                        <div class="soc-item"><a href="http://instagram.com/macoshopp_" target="_blank" class="icon-instagram"></a></div>
+                        <div class="soc-item"><a href="https://www.tiktok.com/@macoshopp_" target="_blank" class="icon-tiktok"></a></div>
+                    </div>
+                </div>
+                <div class="col-12 mt-4">
+                    <p class="copyright">© 2025 MacoShop. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
